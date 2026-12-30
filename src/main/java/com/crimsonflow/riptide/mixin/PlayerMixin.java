@@ -19,8 +19,8 @@ public abstract class PlayerMixin {
         if (!stack.is(Items.TRIDENT)) return;
 
         var holder = self.level().registryAccess()
-                .registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(Enchantments.RIPTIDE);
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(Enchantments.RIPTIDE);
 
         int level = EnchantmentHelper.getItemEnchantmentLevel(holder, stack);
         if (level <= 0) return;

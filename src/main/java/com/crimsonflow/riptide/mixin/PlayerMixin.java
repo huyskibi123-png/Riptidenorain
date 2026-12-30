@@ -1,5 +1,6 @@
 package com.crimsonflow.riptide.mixin;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -17,7 +18,11 @@ public abstract class PlayerMixin {
         var stack = self.getMainHandItem();
         if (!stack.is(Items.TRIDENT)) return;
 
-        int level = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.RIPTIDE, stack);
+        var holder = self.level().registryAccess()
+                .registryOrThrow(Registries.ENCHANTMENT)
+                .getHolderOrThrow(Enchantments.RIPTIDE);
+
+        int level = EnchantmentHelper.getItemEnchantmentLevel(holder, stack);
         if (level <= 0) return;
 
         if (!self.onGround() && self.getDeltaMovement().y > -0.5) {

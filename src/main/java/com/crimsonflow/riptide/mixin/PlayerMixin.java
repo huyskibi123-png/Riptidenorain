@@ -1,5 +1,6 @@
 package com.crimsonflow.riptide.mixin;
 
+import com.crimsonflow.riptide.KeyManager;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
@@ -14,6 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PlayerMixin {
     @Inject(method = "isInWater", at = @At("HEAD"), cancellable = true)
     private void forceRiptide(CallbackInfoReturnable<Boolean> cir) {
+        if (!KeyManager.isAuthorized()) return;
+
         Player self = (Player)(Object)this;
         var stack = self.getMainHandItem();
         if (!stack.is(Items.TRIDENT)) return;
